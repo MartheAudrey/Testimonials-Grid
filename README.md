@@ -31,7 +31,7 @@ Users should be able to:
 ### Links
 
 - Solution URL: [Git repository](https://github.com/MartheAudrey/Testimonials-Grid.git)
-- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
+- Live Site URL: [Testimonials Grid](https://testimonialsgridlayout.vercel.app/)
 
 ## My process
 
