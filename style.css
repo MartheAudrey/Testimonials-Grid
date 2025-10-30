@@ -1,0 +1,179 @@
+:root{
+    --fw-normal: 500;
+    --fw-bold: 600;
+
+    /*Neutral colors*/
+    --clr-grey100: hsl(214, 17%, 92%);
+    --clr-grey200: hsl(0, 0%, 81%);
+    --clr-grey400: hsl(224, 10%, 45%);
+    --clr-grey500: hsl(217, 19%, 35%);
+    --clcr-dark-blue: hsl(219, 29%, 14%);
+
+    /*Primary colors*/
+    --clr-purple50: hsl(260, 100%, 95%);
+    --clr-purple300: hsl(264, 82%, 80%);
+    --clr-purple500: hsl(263, 55%, 52%);
+
+    /*Font sizes*/
+    --fs-small: 0.7rem;
+    --fs-normal: 0.8125rem;
+    --fs-medium: 1rem;
+    --fs-large: 1.2rem;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+img{
+    display: block;
+    width: 100%;
+}
+
+body{
+    font-family: "Barlow Semi Condensed", sans-serif;
+    line-height: 1.5;
+    background-color: var(--clr-grey100);
+    color: var(--clr-grey500);
+    font-size: var(--fs-normal);
+}
+
+main{
+    display: grid;
+    place-items: center;
+}
+
+.sr-only{
+    position: absolute; /*Removes the element from normal document flow*/
+    width: 1px; /*Keeps it technically "on screen"*/
+    height: 1px; /*Keeps it technically "on screen"*/
+    margin:-1px; /*Prevents any scrollbars or visible artfact*/
+    overflow: hidden; /*Ensures no content leaks outside the tiny box*/
+    white-space: nowrap; /*Ensures text stays on one line, avoiding visible artifacts*/
+    border: 0; /*Avoids any visible outline or border*/
+}
+
+.container{
+    max-width: 90%;
+    margin-block: 3rem;
+    --container-gap: 2rem;
+    display: grid;
+    gap: var(--container-gap);
+    /*I need to define this grid-template-areas because if not my grid areas defined below will
+    refer to nonexistent grid areas.
+    CSS Grid will not know where to place them. So only one element  will be rendered in the implicit grid or visible stacking context.
+    
+    The mobile layout therefore needs its own grid definition, even a simple one.
+    
+    Now, at all screen sizes, each element's grid-area matches an existing named area and they'll appear in the layout.*/
+
+    grid-template-areas: 
+    "daniel"
+    "jonathan"
+    "jeanette"
+    "patrick"
+    "kira";
+}
+
+.card{
+    display: grid;
+    gap: var(--container-gap);
+    padding: var(--container-gap);
+    border-radius: 0.6rem;
+    background-color: white;
+    font-weight: var(--fw-normal);
+    box-shadow: 3px 2px 20px 15px rgba(103, 109, 126, 0.3);
+}
+
+.card-header{
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.card-header img{
+    width: 50px;
+    border-radius: 50%;
+}
+
+.card-header-text h2{
+    font-size: var(--fs-medium);
+}
+
+.card-title{
+    font-size: var(--fs-large);
+    font-weight: var(--fw-bold);
+}
+
+.purple500-card{
+    background-color: var(--clr-purple500);
+}
+
+.grey500-card{
+    background-color: var(--clr-grey500);
+}
+
+.darkblue-card{
+    background-color: var(--clcr-dark-blue);
+}
+
+.purple500-card,
+.grey500-card,
+.darkblue-card {
+    color: var(--clr-grey100);
+}
+
+.purple500-card img,
+.darkblue-card img{
+    border: 3px solid var(--clr-purple300);
+}
+
+article:nth-child(1){
+    grid-area: daniel;
+}
+
+article:nth-child(2){
+    grid-area: jonathan;
+}
+
+article:nth-child(3){
+    grid-area: jeanette;
+}
+
+article:nth-child(4){
+    grid-area: patrick;
+}
+
+article:nth-child(5){
+    grid-area: kira;
+}
+
+@media (min-width: 900px){
+    .container{
+        grid-template-areas: 
+        "daniel daniel kira"
+        "jonathan jeanette kira"
+        "patrick patrick kira";
+    }
+}
+
+@media (min-width: 1300px){
+    .container{
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(2, 400px);
+        grid-template-areas: 
+        "daniel daniel jonathan kira"
+        "jeanette patrick patrick kira";
+    }
+    
+}
+
+.attribution { font-size: 11px; text-align: center; }
+.attribution a { color: hsl(228, 45%, 44%); }
